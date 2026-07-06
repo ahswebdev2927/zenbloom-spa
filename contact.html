@@ -270,15 +270,15 @@
                             <p class="pe-xxl-4">We think your skin should look and refshed matter Nourish your outer inner beauty with our essential</p>
                         </div>
                     </div>
-                    <form action="mail.php" method="POST" class="ajax-contact form-style6">
+                    <form action="#" class="form-style6" onsubmit="sendToWhatsApp(event)">
                         <div class="form-group">
-                            <input type="text" name="name" id="name" placeholder="Your Name*">
+                            <input type="text" name="name" id="name" placeholder="Your Name*" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" name="email" id="email" placeholder="Your Email*">
+                            <input type="email" name="email" id="email" placeholder="Your Email*" required>
                         </div>
                         <div class="form-group">
-                            <select name="subject" id="subject">
+                            <select name="subject" id="subject" required>
                                 <option value="" selected disabled hidden>Subject*</option>
                                 <option value="Skin Care">Skin Care</option>
                                 <option value="Beauty Makeup">Beauty Makeup</option>
@@ -288,10 +288,9 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <textarea name="message" id="message" placeholder="Message*"></textarea>
+                            <textarea name="message" id="message" placeholder="Message*" required></textarea>
                         </div>
                         <button class="vs-btn" type="submit">Send Message</button>
-                        <p class="form-messages"></p>
                     </form>
                 </div>
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
@@ -439,8 +438,28 @@
     <script src="assets/js/isotope.pkgd.min.js"></script>
     <!-- Main Js File -->
     <script src="assets/js/main.js"></script>
-
-
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            const waNumber = "919914314318";
+            let waMessage = `*New Contact Enquiry*\n\n`;
+            waMessage += `*Name:* ${name}\n`;
+            waMessage += `*Email:* ${email}\n`;
+            waMessage += `*Subject:* ${subject}\n`;
+            waMessage += `*Message:*\n${message}`;
+            
+            const encodedMessage = encodeURIComponent(waMessage);
+            const waUrl = `https://wa.me/${waNumber}?text=${encodedMessage}`;
+            
+            window.open(waUrl, '_blank');
+        }
+    </script>
 </body>
 
 </html>
